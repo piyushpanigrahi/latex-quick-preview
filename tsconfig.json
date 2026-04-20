@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2020",
+    "strict": true,
+    "outDir": "out",
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "latex-quick-preview",
+  "displayName": "LaTeX Quick Preview",
+  "description": "Instant LaTeX preview with sidebar navigation, figure/table support, and customizable fonts",
+  "version": "1.9.0",
+  "publisher": "PiyushPanigrahi",
+  "author": {
+    "name": "Piyush Panigrahi"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/piyushpanigrahi/latex-quick-preview"
+  },
+  "bugs": {
+    "url": "https://github.com/piyushpanigrahi/latex-quick-preview/issues"
+  },
+  "homepage": "https://github.com/piyushpanigrahi/latex-quick-preview#readme",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other", "Visualization"],
+  "keywords": ["latex", "preview", "tex", "math", "document", "katex"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [{
+      "command": "latex-quick-preview.openPreview",
+      "title": "Open Preview",
+      "category": "LaTeX"
+    }],
+    "menus": {
+      "explorer/context": [{
+        "command": "latex-quick-preview.openPreview",
+        "when": "resourceExtname == .tex",
+        "group": "navigation@1"
+      }],
+      "editor/title": [{
+        "command": "latex-quick-preview.openPreview",
+        "when": "resourceExtname == .tex",
+        "group": "navigation"
+      }]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=out/extension.js && cp src/webview.js out/webview.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.20.0"
+  }
+}
